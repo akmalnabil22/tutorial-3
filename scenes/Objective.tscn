@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cixk5wl6tdsbp"]
+
+[ext_resource type="Script" uid="uid://osjlghbhv741" path="res://scenes/objective.gd" id="1_04mp5"]
+[ext_resource type="Texture2D" uid="uid://dqs3lrvvrx6nb" path="res://assets/spritesheet_items.png" id="2_8nt16"]
+[ext_resource type="Texture2D" uid="uid://dwdrlfwkgu08g" path="res://assets/spritesheet_tiles.png" id="3_judbn"]
+[ext_resource type="AudioStream" uid="uid://cyp58exr3x26o" path="res://assets/Sound/131024__dymewiz__locking-a-door_01.wav" id="4_5eira"]
+[ext_resource type="AudioStream" uid="uid://dbqslwgb7up5m" path="res://assets/Sound/hidup_jokowi.wav" id="5_8nt16"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8htsj"]
+atlas = ExtResource("2_8nt16")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4akch"]
+atlas = ExtResource("2_8nt16")
+region = Rect2(128, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xiil4"]
+atlas = ExtResource("3_judbn")
+region = Rect2(256, 1536, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dn7h2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8htsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4akch")
+}],
+"loop": true,
+"name": &"flag",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xiil4")
+}],
+"loop": true,
+"name": &"locked",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_judbn"]
+size = Vector2(104, 118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nt16"]
+size = Vector2(129, 125)
+
+[node name="Objective" type="StaticBody2D" unique_id=78398667 node_paths=PackedStringArray("animated_sprite_2d", "win_audio", "audio_unlock", "collision_shape_2d")]
+script = ExtResource("1_04mp5")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
+win_audio = NodePath("WinAudio")
+audio_unlock = NodePath("AudioUnlock")
+collision_shape_2d = NodePath("CollisionShape2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=608577598]
+position = Vector2(2, 0)
+sprite_frames = SubResource("SpriteFrames_dn7h2")
+animation = &"locked"
+autoplay = "locked"
+frame_progress = 0.5810298
+
+[node name="AudioUnlock" type="AudioStreamPlayer2D" parent="." unique_id=1881863231]
+stream = ExtResource("4_5eira")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=584889269]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2107595361]
+position = Vector2(10, 2)
+shape = SubResource("RectangleShape2D_judbn")
+
+[node name="WinAudio" type="AudioStreamPlayer2D" parent="." unique_id=2027159842]
+stream = ExtResource("5_8nt16")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1003468633]
+position = Vector2(2.5, -0.5)
+shape = SubResource("RectangleShape2D_8nt16")
+debug_color = Color(0.99118656, 0, 0.25688398, 0.41960785)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_Flag_Trigger"]

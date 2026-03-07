@@ -1,111 +1,66 @@
 [gd_scene format=3 uid="uid://dvlyhuf4uyjqv"]
 
 [ext_resource type="Script" uid="uid://ccnt6deyykprd" path="res://scenes/Player.gd" id="1_v6fml"]
-[ext_resource type="Texture2D" uid="uid://bdyrwy3t8kee6" path="res://assets/kenney_platformercharacters/PNG/Soldier/Poses/soldier_idle.png" id="2_v6fml"]
-[ext_resource type="Texture2D" uid="uid://bj64xivvrmw4h" path="res://assets/kenney_platformercharacters/PNG/Soldier/Poses/soldier_jump.png" id="3_3li8b"]
-[ext_resource type="Texture2D" uid="uid://c724pmaxk7ulp" path="res://assets/kenney_platformercharacters/PNG/Soldier/Poses/soldier_duck.png" id="3_mdl7e"]
-[ext_resource type="Texture2D" uid="uid://c0hm32boewu4s" path="res://assets/kenney_platformercharacters/PNG/Soldier/Poses/soldier_walk2.png" id="5_70d11"]
-[ext_resource type="Texture2D" uid="uid://dn3pn4n68yum0" path="res://assets/kenney_platformercharacters/PNG/Soldier/Poses/soldier_walk1.png" id="6_cw2d6"]
+[ext_resource type="Texture2D" uid="uid://fx03121gj2lu" path="res://assets/player_tilesheet.png" id="2_v6fml"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v6fml"]
 size = Vector2(46, 65)
 
-[sub_resource type="Animation" id="Animation_mdl7e"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_v6fml")]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_3li8b"]
+atlas = ExtResource("2_v6fml")
+region = Rect2(400, 220, 80, 110)
 
-[sub_resource type="Animation" id="Animation_70d11"]
-resource_name = "crouch"
-length = 0.1
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_mdl7e")]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdl7e"]
+atlas = ExtResource("2_v6fml")
+region = Rect2(240, 110, 80, 110)
 
-[sub_resource type="Animation" id="Animation_3li8b"]
-resource_name = "idle"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_v6fml")]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6fml"]
+atlas = ExtResource("2_v6fml")
+region = Rect2(80, 0, 80, 110)
 
-[sub_resource type="Animation" id="Animation_qu4a1"]
-resource_name = "jump"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_3li8b")]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_qu4a1"]
+atlas = ExtResource("2_v6fml")
+region = Rect2(0, 110, 80, 110)
 
-[sub_resource type="Animation" id="Animation_khinc"]
-resource_name = "walk"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [ExtResource("5_70d11"), ExtResource("6_cw2d6"), ExtResource("5_70d11")]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_70d11"]
+atlas = ExtResource("2_v6fml")
+region = Rect2(80, 110, 80, 110)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_70d11"]
-_data = {
-&"RESET": SubResource("Animation_mdl7e"),
-&"crouch": SubResource("Animation_70d11"),
-&"idle": SubResource("Animation_3li8b"),
-&"jump": SubResource("Animation_qu4a1"),
-&"walk": SubResource("Animation_khinc")
-}
+[sub_resource type="SpriteFrames" id="SpriteFrames_cw2d6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3li8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdl7e")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6fml")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qu4a1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_70d11")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 4.0
+}]
 
-[node name="Player" type="CharacterBody2D" unique_id=1116521439 node_paths=PackedStringArray("sprite_2d", "timer")]
+[node name="Player" type="CharacterBody2D" unique_id=1116521439]
 script = ExtResource("1_v6fml")
-sprite_2d = NodePath("Sprite2D")
-timer = NodePath("Timer")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2054184739]
-texture = ExtResource("2_v6fml")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=732208131]
 position = Vector2(1, 22.5)
@@ -113,7 +68,12 @@ shape = SubResource("RectangleShape2D_v6fml")
 
 [node name="Timer" type="Timer" parent="." unique_id=1918910359]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1562954551]
-libraries/ = SubResource("AnimationLibrary_70d11")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=740079457]
+sprite_frames = SubResource("SpriteFrames_cw2d6")
+animation = &"jump"
+autoplay = "idle"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1321192290]
+zoom = Vector2(1.349, 1.349)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

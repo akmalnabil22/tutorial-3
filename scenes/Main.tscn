@@ -2,6 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://ds60n6krsavle" path="res://scenes/Ground.tscn" id="1_elqb8"]
 [ext_resource type="PackedScene" uid="uid://dvlyhuf4uyjqv" path="res://scenes/Player.tscn" id="2_rvslj"]
+[ext_resource type="AudioStream" uid="uid://q5us7thvt5fw" path="res://assets/assets_sound_bgm.wav" id="3_0bbpv"]
+[ext_resource type="AudioStream" uid="uid://s18laeihcldt" path="res://assets/Sound/203099__benpm__groove-music.wav" id="4_rarhs"]
+[ext_resource type="Texture2D" uid="uid://4ig2i1cbmcil" path="res://assets/keyBlue.png" id="5_vcsgt"]
+[ext_resource type="Script" uid="uid://dh7a30tyv18ty" path="res://scenes/key_trigger.gd" id="6_nxtc6"]
+[ext_resource type="AudioStream" uid="uid://cyp58exr3x26o" path="res://assets/Sound/131024__dymewiz__locking-a-door_01.wav" id="7_jlsqs"]
+[ext_resource type="PackedScene" uid="uid://cixk5wl6tdsbp" path="res://scenes/Objective.tscn" id="8_jlsqs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8u5g"]
+size = Vector2(45, 19)
 
 [node name="Root" type="Node2D" unique_id=918599496]
 
@@ -14,8 +23,54 @@ position = Vector2(856, 324)
 [node name="Ground3" parent="." unique_id=1648397147 instance=ExtResource("1_elqb8")]
 position = Vector2(576, 394)
 
+[node name="Ground4" parent="." unique_id=944333533 instance=ExtResource("1_elqb8")]
+position = Vector2(1206, 398)
+
+[node name="Ground5" parent="." unique_id=602847886 instance=ExtResource("1_elqb8")]
+position = Vector2(1559, 321)
+
+[node name="Ground6" parent="." unique_id=1409686745 instance=ExtResource("1_elqb8")]
+position = Vector2(1912, 391)
+
+[node name="Ground7" parent="." unique_id=1478066606 instance=ExtResource("1_elqb8")]
+position = Vector2(2262, 322)
+
 [node name="Player" parent="." unique_id=1116521439 instance=ExtResource("2_rvslj")]
 position = Vector2(216, 31)
-gravity = 200.0
-walk_speed = 200
-jump_speed = -300
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1689773445]
+stream = ExtResource("3_0bbpv")
+volume_db = 5.328
+autoplay = true
+attenuation = 3.363585
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=1105241226]
+position = Vector2(1897, -20)
+stream = ExtResource("4_rarhs")
+autoplay = true
+attenuation = 4.141059
+
+[node name="Key" type="Node2D" parent="." unique_id=1181116277]
+position = Vector2(1962, 75)
+
+[node name="Sprite2D" type="Sprite2D" parent="Key" unique_id=637274687]
+position = Vector2(9, 7)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("5_vcsgt")
+
+[node name="Area2D" type="Area2D" parent="Key" unique_id=2011420996 node_paths=PackedStringArray("audio_stream_player_2d")]
+script = ExtResource("6_nxtc6")
+audio_stream_player_2d = NodePath("AudioStreamPlayer2D")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Key/Area2D" unique_id=1834470914]
+stream = ExtResource("7_jlsqs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key/Area2D" unique_id=1290283672]
+position = Vector2(8.5, 6.5)
+shape = SubResource("RectangleShape2D_q8u5g")
+
+[node name="Objective" parent="." unique_id=305354762 instance=ExtResource("8_jlsqs")]
+position = Vector2(2415, 225)
+
+[connection signal="body_entered" from="Key/Area2D" to="Key/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Key/Area2D" to="Objective" method="_on_Key_Trigger"]
